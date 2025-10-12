@@ -42,10 +42,9 @@ CLIENT
 {: .label .label-yellow }
 Called during RenderScene after SetupFog and CalcView, provides a 3D camera space. Draw other clientside models or effects here  
 ```lua 
-Dreams.Meta.Draw(self, ply, DEBUG)
+Dreams.Meta.Draw(self, ply, rt, DEBUG)
 ```
-- Automatically draws the room the player is in and other players  
-- DEBUG will draw the bounding boxes of all solids if set to 1, Face normals if set to 2, and Face Normals and the Bounding Boxes if set to 3
+- Automatically calls DREAMS:RenderProps, :RenderRooms, :RenderPlayers, :RenderDebug
 
 * * *
 
@@ -143,6 +142,15 @@ return Dreams.Meta.EntityEmitSound(self, tbl)
 
 * * *
 
+## Overridable Draw Hooks
+Called automatically by default draw hook to easily override specific parts of rendering
+
+### DREAMS:RenderProps
+- Called within RenderRooms
+### DREAMS:RenderRooms
+### DREAMS:RenderPlayers
+### DREAMS:RenderDebug
+
 ## SHARED
 ### DREAMS:Think
 {: .d-inline }
@@ -225,6 +233,7 @@ Must return `true`
 See [GM:SetupMove](https://wiki.facepunch.com/gmod/GM:SetupMove)       
 - StartMove can be replaced with DREAMS.StartMoveFly ex. `DREAMS.StartMove = DREAMS.StartMoveFly` either for debugging or for gameplay
 - Dreams.Meta.StartMove can be called with extra parameters `jump` and `grav` to override DREAMS default values
+
 ### DREAMS:DoMove
 {: .d-inline }
 (ply, mv)
